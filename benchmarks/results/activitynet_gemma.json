@@ -1,0 +1,23 @@
+{
+  "model": "google/embeddinggemma-2",
+  "dim": 768,
+  "protocol": "activitynet_captions_text_to_video_subset",
+  "dataset": "ActivityNet Captions",
+  "annotations": "/workspace/proj/omurav2/data/activitynet/ActivityNet-dense-cap.json",
+  "videos_dir": "data/activitynet/ActivityNet",
+  "seed": 42,
+  "commit": "172abd60a3c1ca41b1e1639dd935f03faff6012f",
+  "utc_date": "2026-10-30T13:24:52Z",
+  "pool_size": 1000,
+  "num_queries": 1000,
+  "status": "ok",
+  "num_videos_requested": 1000,
+  "videos_found": 1000,
+  "text_to_video": {
+    "R@1": 0.931,
+    "R@5": 0.982,
+    "R@10": 0.987
+  },
+  "frames_per_video": 32,
+  "notes": "Deterministic subset pool; one representative caption per video. Global retrieval, no sampled negatives."
+}

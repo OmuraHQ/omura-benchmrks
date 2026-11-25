@@ -1,0 +1,57 @@
+{
+  "model": "Omura AudioCaps retrieval ensemble (multi-encoder score fusion)",
+  "protocol": "Frozen feature caches; per-source CSLS(10) normalization; validation-selected convex weights; final CSLS(10) on fused scores. Weights selected on AudioCaps validation split only; test evaluated after selection.",
+  "dataset": "audiocaps_test",
+  "commit": "58ae290684c0201d0ade8d9e7e58d073cf24ed78",
+  "utc_date": "2026-11-29T13:24:48.121467Z",
+  "pool_size": 883,
+  "num_queries": 4308,
+  "sources": {
+    "gen": "laion/larger_clap_general + DualAdapter ensemble (11 ckpts incl. sweep/main)",
+    "ms": "laion/larger_clap_music_and_speech + DualAdapter",
+    "cat": "concat(general,m_and_s) 1024-d + DualAdapter",
+    "gemma": "google/embeddinggemma-2 + adapter",
+    "ft": "larger_clap_general audio-tower fine-tune (unfreeze last)",
+    "anch": "audio-tower fine-tune + self-distillation anchor",
+    "ftall": "audio-tower fine-tune (unfreeze all)",
+    "uf": "laion/clap-htsat-unfused (frozen)"
+  },
+  "fusion": {
+    "pre_csls_k": 10,
+    "post_csls_k": 10,
+    "weights": {
+      "gen": 1.0,
+      "ms": 0.5,
+      "cat": 0.0,
+      "gemma": 0.25,
+      "ft": 0.25,
+      "anch": 0.0,
+      "ftall": 0.25,
+      "uf": 1.0
+    },
+    "weight_selection": "coordinate descent on validation R@10, grid 0..4 step 0.25, 2 passes"
+  },
+  "validation": {
+    "text_to_audio": {
+      "R@1": 0.4984,
+      "R@5": 0.86,
+      "R@10": 0.939
+    },
+    "audio_to_text": {
+      "R@1": 0.6067,
+      "R@5": 0.8787,
+      "R@10": 0.9551
+    }
+  },
+  "text_to_audio": {
+    "R@1": 0.4499,
+    "R@5": 0.7987,
+    "R@10": 0.9004
+  },
+  "audio_to_text": {
+    "R@1": 0.5821,
+    "R@5": 0.8732,
+    "R@10": 0.9388
+  },
+  "notes": "Both t2a and a2t test R@10 exceed the 0.90 milestone bar. Individual sources range 0.63-0.86 test t2a; fusion of decorrelated encoders supplies the remaining gain."
+}
