@@ -195,3 +195,66 @@ perceptual-hash duplicate confirmation path instead.
   (OpenGVLab's InternVideo2-6B and LAION's CLAP respectively) — see each
   model card for the base-model attribution and what was/wasn't retrained.
 
+
+---
+
+# Milestone 3 additions
+
+The following artifacts reproduce the M3 review numbers (AudioCaps fusion,
+Sui-native NFT retrieval, Flickr30k, ActivityNet, traction methodology).
+
+## 4 · Image retrieval — Flickr30k
+
+Result artifact: `benchmarks/results/flickr30k_gemma_5k.json`
+(`text_to_image.R@10`).
+
+```bash
+PYTHONPATH=. python benchmarks/benchmark_flickr30k.py
+```
+
+## 5 · Sui-native NFT retrieval — Walrus quilt manifest
+
+Result artifact: `benchmarks/results/sui_nft_gemma_v2.json`; manifest:
+`benchmarks/results/sui_nft_manifest_v2.json` (250 ALIENFRENS Walrus-quilt
+NFTs with full on-chain metadata, plus 1,000 non-NFT Sui-native items).
+Per-subset metrics are inside the `subsets` block.
+
+```bash
+PYTHONPATH=. python benchmarks/build_sui_nft_eval.py        # rebuild manifest
+OMURA_EMBEDDING_BACKEND=omuragemma PYTHONPATH=. \
+  python benchmarks/benchmark_sui_nft.py --manifest data/sui_nft_eval/manifest_v2.json
+```
+
+Note: `OMURA_EMBEDDING_BACKEND=omuragemma` is required — the default SigLIP
+path produces materially lower t2i scores.
+
+## 6 · AudioCaps fusion ensemble (t2a 0.9004 / a2t 0.9388)
+
+Result artifact: `benchmarks/results/audiocaps_fusion_ensemble.json`.
+Checkpoints: https://huggingface.co/immortaltatsu/omura-audiocaps-retrieval-ensemble
+
+```bash
+PYTHONPATH=. python benchmarks/fuse_audiocaps_ensemble.py
+```
+
+The script fuses frozen feature caches from eight encoder sources with
+per-source CSLS(10), coordinate-descent weights selected on the validation
+split only, and a final CSLS(10). Test is evaluated once after selection.
+
+## 7 · ActivityNet video retrieval
+
+Result artifact: `benchmarks/results/activitynet_gemma.json`.
+
+```bash
+PYTHONPATH=. python benchmarks/benchmark_activitynet.py
+```
+
+## 8 · Traction methodology
+
+- Edge traffic: Cloudflare Analytics on the omura.fun zone, filtered to
+  `Path contains /search`, `Path != /docs`, and team IP excluded
+  (see `docs/cloudflare-search-traffic-30d.png`).
+- Origin audit: `omura/utils/analytics.py` middleware logs every `/search*`
+  request with `ip_hash`, `country`, `asn`, `user_agent`, `is_bot`,
+  `is_excluded`; `benchmarks/results/traction_report_m3.json` is the
+  machine-readable report.
