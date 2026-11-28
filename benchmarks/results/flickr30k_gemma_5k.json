@@ -1,0 +1,33 @@
+{
+  "model": "google/embeddinggemma-2",
+  "dim": 768,
+  "backend": "omuragemma",
+  "protocol": "flickr30k_1k_test_queries_pool_5000_with_train_distractors",
+  "dataset": "Flickr30k (nlphuji/flickr30k)",
+  "split": "test",
+  "seed": 42,
+  "commit": "172abd60a3c1ca41b1e1639dd935f03faff6012f",
+  "utc_date": "2026-10-30T13:48:24Z",
+  "pool_size": 5000,
+  "pool_size_requested": 5000,
+  "num_queries": 5000,
+  "num_images": 5000,
+  "num_caption_candidates": 25000,
+  "caption_count": 25000,
+  "captions_per_image": 5,
+  "text_to_image": {
+    "R@1": 0.7378,
+    "R@5": 0.9162,
+    "R@10": 0.9506
+  },
+  "image_to_text": {
+    "R@1": 0.857,
+    "R@5": 0.976,
+    "R@10": 0.991
+  },
+  "notes": "Global retrieval over the full pool; no sampled negatives. All 5 test captions per image are queries. i2t candidate set is every caption belonging to every pool image.",
+  "env": {
+    "OMURA_EMBEDDING_BACKEND": "omuragemma",
+    "CUDA_VISIBLE_DEVICES": "5"
+  }
+}
